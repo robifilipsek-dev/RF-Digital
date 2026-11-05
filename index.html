@@ -432,8 +432,7 @@
     /* Omogoči celoten prikaz opisov brez krajšanja z line-clamp */
     #projekti .grid p,
     #solutions p,
-    #how-it-works p,
-    #faq p {
+    #how-it-works p {
         line-height: 1.5;
         display: block !important;
         -webkit-line-clamp: none !important;
@@ -491,7 +490,7 @@
         overflow-x: hidden;
     }
     body {
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
     }
     #navbar a.group,
     #navbar .flex.flex-col,
@@ -546,7 +545,7 @@
         transition: max-height .35s ease, opacity .25s ease, margin-top .35s ease;
     }
     #faq .faq-item.open .faq-answer {
-        max-height: 500px;
+        max-height: none;
         opacity: 1;
         margin-top: 1rem;
     }
@@ -632,6 +631,34 @@ html[data-theme=light] .mq-group{color:#475569}
  #theme-btn,#mobile-menu-btn{width:36px!important;height:36px!important}
  #language-switcher{padding:.5rem .35rem!important;font-size:.7rem!important}
 }
+
+/* Responsive reading widths: use the space available before wrapping. */
+.section-intro{max-width:100%}
+.hero-description{max-width:100%}
+#navbar>div{gap:1.5rem}
+#navbar>div>a.group,#navbar>div>div.flex.items-center{flex-shrink:0}
+#navbar nav{gap:1.25rem;white-space:nowrap}
+#navbar nav>a{margin-left:0}
+#navbar [data-i18n="nav-cta"]{white-space:nowrap}
+.pulse-dot,.fa-solid,.fa-regular{flex-shrink:0}
+#demo .bg-cyan-500{color:#04222b}
+.badge-pop{white-space:nowrap}
+#cookie button{white-space:nowrap}
+#form-status{min-height:1.25rem}
+#rf-form button:disabled{opacity:.65;cursor:wait}
+input[type=range]:focus-visible{outline:2px solid #22d3ee;outline-offset:5px}
+@media(min-width:1280px){
+ section> .max-w-7xl,section> .max-w-6xl{max-width:90rem}
+ #faq>div{max-width:64rem}
+}
+@media(max-width:639px){
+ #navbar>div{gap:.5rem}
+ #navbar>div>a.group{flex-shrink:1}
+ #rf-form{padding:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 
 </head>
@@ -651,7 +678,7 @@ html[data-theme=light] .mq-group{color:#475569}
                 </div>
             </a>
             
-            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-300">
+            <nav class="hidden xl:flex items-center space-x-8 text-sm font-medium text-slate-300">
                 <a href="#primer" class="hover:text-cyan-400 transition" data-i18n="nav-demo">Primer</a>
                 <a href="#solutions" class="hover:text-cyan-400 transition" data-i18n="nav-solutions">Storitve</a>
                 <a href="#cenik" class="hover:text-cyan-400 transition" data-i18n="nav-pricing">Paketi</a>
@@ -673,7 +700,7 @@ html[data-theme=light] .mq-group{color:#475569}
                     <option value="hr">🇭🇷 HRV</option>
                 </select>
                 <!-- Hamburger meni (mobitel/tablica) -->
-                <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Meni" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden flex-shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transition">
+                <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Meni" aria-expanded="false" aria-controls="mobile-menu" class="xl:hidden flex-shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transition">
                     <i class="fa-solid fa-bars" id="mobile-menu-icon"></i>
                 </button>
             </div>
@@ -682,7 +709,7 @@ html[data-theme=light] .mq-group{color:#475569}
     </header>
 
     <!-- MOBILNI MENI (zunaj headerja, da ni omejen na višino vrstice) -->
-    <div id="mobile-menu" class="hidden lg:hidden flex-col" role="navigation" aria-label="Meni">
+    <div id="mobile-menu" class="hidden xl:hidden flex-col" role="navigation" aria-label="Meni">
         <a href="#primer" onclick="closeMobileMenu()" class="mm-link" data-i18n="nav-demo">Primer</a>
         <a href="#solutions" onclick="closeMobileMenu()" class="mm-link" data-i18n="nav-solutions">Storitve</a>
         <a href="#cenik" onclick="closeMobileMenu()" class="mm-link" data-i18n="nav-pricing">Paketi</a>
@@ -704,8 +731,8 @@ html[data-theme=light] .mq-group{color:#475569}
             <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-5xl mx-auto leading-tight">
                 <span data-i18n="hero-title">Sodobne spletne strani in</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500" data-i18n="hero-title-gradient">pametna avtomatizacija.</span>
             </h1>
-            <p class="mt-6 text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed" data-i18n="hero-desc">Pomagamo vam postaviti profesionalno spletno prisotnost, poenostaviti vsakodnevna digitalna opravila ter razviti lahka spletna orodja po meri.</p>
-            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <p class="mt-6 text-lg md:text-xl text-slate-400 hero-description mx-auto leading-relaxed" data-i18n="hero-desc">Pomagamo vam postaviti profesionalno spletno prisotnost, poenostaviti vsakodnevna digitalna opravila ter razviti lahka spletna orodja po meri.</p>
+            <div class="mt-10 flex flex-wrap flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="#contact" data-i18n="hero-cta-primary" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold shadow-xl shadow-cyan-500/25 transition">Brezplačen posvet</a>
                 <a href="#primer" data-i18n="hero-cta-demo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 font-semibold transition">Poglej primer avtomatizacije</a>
                 <a href="#solutions" data-i18n="hero-cta-secondary" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 font-semibold transition">Preglej storitve</a>
@@ -748,7 +775,7 @@ html[data-theme=light] .mq-group{color:#475569}
     <!-- PROBLEM SECTION -->
     <section class="py-24 relative">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="text-center section-intro mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold tracking-tight" data-i18n="prob-title">Se vam zdi, da vaša digitalna podoba ne odraža prave vrednosti vašega dela?</h2>
                 <p class="mt-4 text-slate-400" data-i18n="prob-subtitle">Mala podjetja in obrtniki prepogosto izgubljajo stranke zaradi zastarelih spletnih strani in ročnega prepisovanja podatkov.</p>
             </div>
@@ -775,7 +802,7 @@ html[data-theme=light] .mq-group{color:#475569}
     <!-- PRIMER AVTOMATIZACIJE -->
     <section id="primer" class="py-24 border-t border-slate-900">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-12">
+            <div class="text-center section-intro mx-auto mb-12">
                 <div class="text-cyan-400 text-xs font-bold uppercase tracking-widest mb-3" data-i18n="demo-kicker">Primer iz prakse</div>
                 <h2 class="text-3xl md:text-4xl font-bold tracking-tight" data-i18n="demo-title">Kaj se zgodi, ko stranka piše ob 22:15?</h2>
                 <p class="mt-4 text-slate-400" data-i18n="demo-sub">Ilustrativen primer AI avtomatizacije: sistem odgovori, rezervira termin in vas obvesti, vi zjutraj samo pregledate. Podobno zgradim tudi za vaš posel.</p>
@@ -799,11 +826,11 @@ html[data-theme=light] .mq-group{color:#475569}
     <!-- STORITVE (SERVICES) -->
     <section id="solutions" class="py-24 bg-slate-900/40 border-t border-slate-900">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="text-center section-intro mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold tracking-tight" data-i18n="srv-heading">Kaj ponujamo</h2>
                 <p class="mt-4 text-slate-400" data-i18n="srv-subheading">Praktične, zanesljive in po meri prilagojene rešitve za vaš posel.</p>
             </div>
-            <div class="grid md:grid-cols-3 gap-8">
+            <div class="grid lg:grid-cols-3 gap-8">
                 <!-- Storitve 1 -->
                 <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/50 transition flex flex-col justify-between">
                     <div>
@@ -850,13 +877,13 @@ html[data-theme=light] .mq-group{color:#475569}
     <!-- CENIK -->
     <section id="cenik" class="py-24 border-t border-slate-900 reveal">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-12">
+            <div class="text-center section-intro mx-auto mb-12">
                 <div class="text-cyan-400 text-xs font-bold uppercase tracking-widest mb-3" data-i18n="pr-kicker">Po dogovoru</div>
                 <h2 class="text-3xl md:text-4xl font-bold tracking-tight" data-i18n="pr-title">Vsak projekt je drugačen, zato je tudi cena po dogovoru.</h2>
                 <p class="mt-4 text-slate-400" data-i18n="pr-sub">Najprej se pogovoriva o ciljih in obsegu, nato se skupaj dogovoriva o izvedbi in ceni.</p>
             </div>
-            <div class="mb-10 p-6 rounded-2xl border border-cyan-500/25 bg-cyan-500/5 text-center"><div class="font-bold text-white mb-1" data-i18n="pr-audit-t">Pregled in načrt</div><p class="text-sm text-slate-400 max-w-2xl mx-auto" data-i18n="pr-audit-d">Prvi korak za večje projekte: zemljevid priložnosti, ocena obsega in prvi osnutek. Obseg in pogoji po dogovoru.</p></div>
-            <div class="grid md:grid-cols-3 gap-8"><div class="cmp-card  p-8 rounded-2xl flex flex-col"><h3 class="font-bold text-xl text-white mb-2" data-i18n="pr1-n">En postopek</h3><p class="text-sm text-slate-400 mb-5" data-i18n="pr1-d">Ena ponavljajoča se stvar, urejena tako, da od zdaj teče sama.</p><div class="inline-flex w-fit items-center gap-2 mb-5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider"><i class="fa-regular fa-handshake"></i><span data-i18n="pr-deal">Po dogovoru</span></div><ul class="space-y-3 text-sm text-slate-300 flex-grow mb-6"><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr1-l1">Obrazec ali orodje po meri</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr1-l2">Obvestila v e-pošto, Teams ali Slack</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr1-l3">Do tri povezana orodja</span></li></ul><a href="#contact" data-i18n="pr-cta" class="text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm transition">Zahtevaj ponudbo</a></div><div class="cmp-card cmp-best p-8 rounded-2xl flex flex-col"><span class="badge-pop" data-i18n="pr-pop">Najpogosteje</span><h3 class="font-bold text-xl text-white mb-2" data-i18n="pr2-n">Stran + prejem povpraševanj</h3><p class="text-sm text-slate-400 mb-5" data-i18n="pr2-d">Hitra stran, ki prepriča, in obrazec, ki povpraševanje takoj pošlje do vas.</p><div class="inline-flex w-fit items-center gap-2 mb-5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider"><i class="fa-regular fa-handshake"></i><span data-i18n="pr-deal">Po dogovoru</span></div><ul class="space-y-3 text-sm text-slate-300 flex-grow mb-6"><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr2-l1">Hitra mobilna stran s SEO</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr2-l2">Do pet podstrani</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr2-l3">Samodejna obvestila o novih strankah</span></li></ul><a href="#contact" data-i18n="pr-cta" class="text-center px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">Zahtevaj ponudbo</a></div><div class="cmp-card  p-8 rounded-2xl flex flex-col"><h3 class="font-bold text-xl text-white mb-2" data-i18n="pr3-n">Celoten sistem</h3><p class="text-sm text-slate-400 mb-5" data-i18n="pr3-d">Stran, avtomatizacije in aplikacija po meri kot ena celota. En rok, ena cena, en sogovornik.</p><div class="inline-flex w-fit items-center gap-2 mb-5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider"><i class="fa-regular fa-handshake"></i><span data-i18n="pr-deal">Po dogovoru</span></div><ul class="space-y-3 text-sm text-slate-300 flex-grow mb-6"><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr3-l1">Stran in spletna aplikacija po meri</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr3-l2">Avtomatizacije, povezane z vašimi orodji</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr3-l3">Predaja z dostopi in dokumentacijo</span></li></ul><a href="#contact" data-i18n="pr-cta" class="text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm transition">Zahtevaj ponudbo</a></div></div>
+            <div class="mb-10 p-6 rounded-2xl border border-cyan-500/25 bg-cyan-500/5 text-center"><div class="font-bold text-white mb-1" data-i18n="pr-audit-t">Pregled in načrt</div><p class="text-sm text-slate-400 mx-auto" data-i18n="pr-audit-d">Prvi korak za večje projekte: zemljevid priložnosti, ocena obsega in prvi osnutek. Obseg in pogoji po dogovoru.</p></div>
+            <div class="grid lg:grid-cols-3 gap-8"><div class="cmp-card  p-8 rounded-2xl flex flex-col"><h3 class="font-bold text-xl text-white mb-2" data-i18n="pr1-n">En postopek</h3><p class="text-sm text-slate-400 mb-5" data-i18n="pr1-d">Ena ponavljajoča se stvar, urejena tako, da od zdaj teče sama.</p><div class="inline-flex w-fit items-center gap-2 mb-5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider"><i class="fa-regular fa-handshake"></i><span data-i18n="pr-deal">Po dogovoru</span></div><ul class="space-y-3 text-sm text-slate-300 flex-grow mb-6"><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr1-l1">Obrazec ali orodje po meri</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr1-l2">Obvestila v e-pošto, Teams ali Slack</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr1-l3">Do tri povezana orodja</span></li></ul><a href="#contact" data-i18n="pr-cta" class="text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm transition">Zahtevaj ponudbo</a></div><div class="cmp-card cmp-best p-8 rounded-2xl flex flex-col"><span class="badge-pop" data-i18n="pr-pop">Najpogosteje</span><h3 class="font-bold text-xl text-white mb-2" data-i18n="pr2-n">Stran + prejem povpraševanj</h3><p class="text-sm text-slate-400 mb-5" data-i18n="pr2-d">Hitra stran, ki prepriča, in obrazec, ki povpraševanje takoj pošlje do vas.</p><div class="inline-flex w-fit items-center gap-2 mb-5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider"><i class="fa-regular fa-handshake"></i><span data-i18n="pr-deal">Po dogovoru</span></div><ul class="space-y-3 text-sm text-slate-300 flex-grow mb-6"><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr2-l1">Hitra mobilna stran s SEO</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr2-l2">Do pet podstrani</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr2-l3">Samodejna obvestila o novih strankah</span></li></ul><a href="#contact" data-i18n="pr-cta" class="text-center px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">Zahtevaj ponudbo</a></div><div class="cmp-card  p-8 rounded-2xl flex flex-col"><h3 class="font-bold text-xl text-white mb-2" data-i18n="pr3-n">Celoten sistem</h3><p class="text-sm text-slate-400 mb-5" data-i18n="pr3-d">Stran, avtomatizacije in aplikacija po meri kot ena celota. En rok, ena cena, en sogovornik.</p><div class="inline-flex w-fit items-center gap-2 mb-5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase tracking-wider"><i class="fa-regular fa-handshake"></i><span data-i18n="pr-deal">Po dogovoru</span></div><ul class="space-y-3 text-sm text-slate-300 flex-grow mb-6"><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr3-l1">Stran in spletna aplikacija po meri</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr3-l2">Avtomatizacije, povezane z vašimi orodji</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="pr3-l3">Predaja z dostopi in dokumentacijo</span></li></ul><a href="#contact" data-i18n="pr-cta" class="text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm transition">Zahtevaj ponudbo</a></div></div>
             <p class="text-center text-sm text-slate-400 mt-8" data-i18n="pr-care">Po zagonu lahko poskrbim tudi za vzdrževanje: popravki, nadgradnje in nadzor delovanja – po dogovoru.</p>
         </div>
     </section>
@@ -864,7 +891,7 @@ html[data-theme=light] .mq-group{color:#475569}
     <!-- PORTFOLIO / APLIKACIJE -->
     <section id="projekti" class="py-24 relative border-t border-slate-900">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="text-center section-intro mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold tracking-tight" data-i18n="app-heading">Moje aplikacije in orodja</h2>
                 <p class="mt-4 text-slate-400" data-i18n="app-subheading">Preizkusite delujoče primere spletnih orodij, kalkulatorjev in aplikacij, ki sem jih razvil.</p>
             </div>
@@ -872,7 +899,7 @@ html[data-theme=light] .mq-group{color:#475569}
             <h3 class="text-xl font-bold text-cyan-400 mb-6 flex items-center gap-2">
                 <i class="fa-solid fa-coins"></i> <span data-i18n="app-cat-trackers">Finance in cene goriva</span>
             </h3>
-            <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                 <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 transition flex flex-col">
                     <h4 class="font-bold text-lg mb-2" data-i18n="app-gold-title">Sledilnik zlata</h4>
                     <p class="text-sm text-slate-400 mb-6 flex-grow" data-i18n="app-gold-desc">Cena zlata v €/g, vrednost standardnih tež in osebni portfolio z izračunom dobička ter donosnosti.</p>
@@ -903,7 +930,7 @@ html[data-theme=light] .mq-group{color:#475569}
             <h3 class="text-xl font-bold text-cyan-400 mb-6 flex items-center gap-2">
                 <i class="fa-solid fa-utensils"></i> <span data-i18n="app-cat-food">Hrana in kuhinja</span>
             </h3>
-            <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                 <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 transition flex flex-col">
                     <h4 class="font-bold text-lg mb-2" data-i18n="app-pizza-title">Kalkulator za testo</h4>
                     <p class="text-sm text-slate-400 mb-6 flex-grow" data-i18n="app-pizza-desc">Izračun hidracije, kvasa in fermentacije za popolno pizzo.</p>
@@ -932,7 +959,7 @@ html[data-theme=light] .mq-group{color:#475569}
             <h3 class="text-xl font-bold text-cyan-400 mb-6 flex items-center gap-2">
                 <i class="fa-solid fa-person-running"></i> <span data-i18n="app-cat-sport">Šport in rekreacija</span>
             </h3>
-            <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
                 <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 transition flex flex-col">
                     <h4 class="font-bold text-lg mb-2" data-i18n="app-sports-title">Šport in prehrana</h4>
                     <p class="text-sm text-slate-400 mb-6 flex-grow" data-i18n="app-sports-desc">Dnevnik aktivnosti, obrokov, vode in telesne teže z izračunom porabe kalorij ter AI oceno iz opisa ali slike.</p>
@@ -953,7 +980,7 @@ html[data-theme=light] .mq-group{color:#475569}
             <h3 class="text-xl font-bold text-cyan-400 mb-6 flex items-center gap-2">
                 <i class="fa-solid fa-lightbulb"></i> <span data-i18n="app-cat-life">Osebni razvoj in AI</span>
             </h3>
-            <div class="grid md:grid-cols-3 gap-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/50 transition flex flex-col">
                     <h4 class="font-bold text-lg mb-2" data-i18n="app-spark-title">Dnevna iskra</h4>
                     <p class="text-sm text-slate-400 mb-6 flex-grow" data-i18n="app-spark-desc">Dnevna porcija modrosti in navdiha, ustvarjena z umetno inteligenco, s kategorijami, zgodovino in priljubljenimi iskrami.</p>
@@ -976,19 +1003,19 @@ html[data-theme=light] .mq-group{color:#475569}
     <!-- ZAKAJ JAZ -->
     <section id="why" class="py-24 border-t border-slate-900 reveal">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-14"><h2 class="text-3xl md:text-4xl font-bold tracking-tight" data-i18n="why-t">Preden se odločite, primerjajte možnosti.</h2><p class="mt-4 text-slate-400" data-i18n="why-s">Nisem edina možnost. To so poti, ki jih ima malo podjetje na voljo – in kje sem jaz.</p></div>
-            <div class="grid md:grid-cols-3 gap-6"><div class="cmp-card  p-7 rounded-2xl flex flex-col"><h3 class="font-bold text-lg mb-4 text-white" data-i18n="w1-t">Pustite, kot je</h3><ul class="space-y-3 text-sm text-slate-400 flex-grow"><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w1-1">Ure, ki jih ne vidite, ker so razpršene čez teden</span></li><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w1-2">Povpraševanje izven delovnega časa počaka do jutra</span></li><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w1-3">Ne veste, koliko vas to stane na leto</span></li></ul><div class="mt-6 pt-4 border-t border-slate-800 font-bold text-sm text-slate-300" data-i18n="w1-p">Danes brez stroška, jutri drago</div></div><div class="cmp-card  p-7 rounded-2xl flex flex-col"><h3 class="font-bold text-lg mb-4 text-white" data-i18n="w2-t">Agencija brez dogovora</h3><ul class="space-y-3 text-sm text-slate-400 flex-grow"><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w2-1">Gradnja se začne brez jasnih ciljev</span></li><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w2-2">Domena in dostopi ostanejo na njihovo ime</span></li><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w2-3">Po predaji ni nikogar, ki bi stran poznal</span></li></ul><div class="mt-6 pt-4 border-t border-slate-800 font-bold text-sm text-slate-300" data-i18n="w2-p">cena po ponudbi</div></div><div class="cmp-card cmp-best p-7 rounded-2xl flex flex-col"><h3 class="font-bold text-lg mb-4 text-white" data-i18n="w3-t">Moj način</h3><ul class="space-y-3 text-sm text-slate-400 flex-grow"><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="w3-1">Najprej pogovor in jasen obseg dela</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="w3-2">Pregleden dogovor o obsegu in ceni</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="w3-3">Domena, dostopi in računi na vaše ime</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="w3-4">Navodila ob predaji, stran urejate sami</span></li></ul><div class="mt-6 pt-4 border-t border-slate-800 font-bold text-sm text-cyan-400" data-i18n="w3-p">Posvet brezplačen, brez obveznosti</div></div></div>
+            <div class="text-center section-intro mx-auto mb-14"><h2 class="text-3xl md:text-4xl font-bold tracking-tight" data-i18n="why-t">Preden se odločite, primerjajte možnosti.</h2><p class="mt-4 text-slate-400" data-i18n="why-s">Nisem edina možnost. To so poti, ki jih ima malo podjetje na voljo – in kje sem jaz.</p></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><div class="cmp-card  p-7 rounded-2xl flex flex-col"><h3 class="font-bold text-lg mb-4 text-white" data-i18n="w1-t">Pustite, kot je</h3><ul class="space-y-3 text-sm text-slate-400 flex-grow"><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w1-1">Ure, ki jih ne vidite, ker so razpršene čez teden</span></li><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w1-2">Povpraševanje izven delovnega časa počaka do jutra</span></li><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w1-3">Ne veste, koliko vas to stane na leto</span></li></ul><div class="mt-6 pt-4 border-t border-slate-800 font-bold text-sm text-slate-300" data-i18n="w1-p">Danes brez stroška, jutri drago</div></div><div class="cmp-card  p-7 rounded-2xl flex flex-col"><h3 class="font-bold text-lg mb-4 text-white" data-i18n="w2-t">Agencija brez dogovora</h3><ul class="space-y-3 text-sm text-slate-400 flex-grow"><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w2-1">Gradnja se začne brez jasnih ciljev</span></li><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w2-2">Domena in dostopi ostanejo na njihovo ime</span></li><li class="flex gap-2"><i class="fa-solid fa-minus text-slate-600 mt-1 text-xs"></i><span data-i18n="w2-3">Po predaji ni nikogar, ki bi stran poznal</span></li></ul><div class="mt-6 pt-4 border-t border-slate-800 font-bold text-sm text-slate-300" data-i18n="w2-p">cena po ponudbi</div></div><div class="cmp-card cmp-best p-7 rounded-2xl flex flex-col"><h3 class="font-bold text-lg mb-4 text-white" data-i18n="w3-t">Moj način</h3><ul class="space-y-3 text-sm text-slate-400 flex-grow"><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="w3-1">Najprej pogovor in jasen obseg dela</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="w3-2">Pregleden dogovor o obsegu in ceni</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="w3-3">Domena, dostopi in računi na vaše ime</span></li><li class="flex gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1 text-xs"></i><span data-i18n="w3-4">Navodila ob predaji, stran urejate sami</span></li></ul><div class="mt-6 pt-4 border-t border-slate-800 font-bold text-sm text-cyan-400" data-i18n="w3-p">Posvet brezplačen, brez obveznosti</div></div></div>
         </div>
     </section>
 
     <!-- HOW IT WORKS -->
     <section id="how-it-works" class="py-24 border-t border-slate-900">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="text-center section-intro mx-auto mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold tracking-tight" data-i18n="hiw-heading">Kako poteka sodelovanje</h2>
                 <p class="mt-4 text-slate-400" data-i18n="hiw-subheading">Preprost, jasen in transparenten postopek od ideje do končne izvedbe.</p>
             </div>
-            <div class="grid md:grid-cols-3 gap-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800">
                     <div class="text-cyan-400 font-mono font-bold text-xl mb-3">01</div>
                     <h3 class="font-bold text-lg mb-2" data-i18n="hiw-t1">POGOVOR IN CILJI</h3>
@@ -1120,17 +1147,17 @@ html[data-theme=light] .mq-group{color:#475569}
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <label for="name" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="form-name">Ime</label>
-                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none transition">
+                        <input type="text" id="name" name="name" autocomplete="name" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none transition">
                     </div>
                     <div>
                         <label for="company" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="form-company">Podjetje / Naziv</label>
-                        <input type="text" id="company" name="company" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none transition">
+                        <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none transition">
                     </div>
                 </div>
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <label for="email" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="form-email">E-pošta</label>
-                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none transition">
+                        <input type="email" id="email" name="email" autocomplete="email" required class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-cyan-500 focus:outline-none transition">
                     </div>
                     <div>
                         <label for="service_type" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="form-service">Katera storitev vas zanima?</label>
@@ -1155,7 +1182,7 @@ html[data-theme=light] .mq-group{color:#475569}
     <!-- Footer -->
     <div id="cookie" class="hidden p-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl flex flex-col sm:flex-row items-center gap-3 text-sm" role="dialog" aria-label="Cookies"><span class="text-slate-300 flex-1" data-i18n="cookie-t">Piškotke za analitiko uporabljam le z vašim soglasjem.</span><div class="flex gap-2"><button type="button" id="ck-n" data-i18n="cookie-n" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 font-semibold">Samo nujni</button><button type="button" id="ck-y" data-i18n="cookie-y" class="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold">Sprejmem</button></div></div>
     <footer class="py-10 border-t border-slate-900 text-center text-sm text-slate-500">
-        <div class="flex items-center justify-center gap-6 mb-4 text-slate-400">
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 px-6 mb-4 text-slate-400">
             <a href="mailto:robi.filipsek@gmail.com" class="hover:text-cyan-400 transition"><i class="fa-solid fa-envelope mr-2"></i>robi.filipsek@gmail.com</a>
             <a href="https://www.linkedin.com/in/robert-filip%C5%A1ek-88baaa221/" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition"><i class="fa-brands fa-linkedin mr-2"></i>LinkedIn</a>
         </div>
@@ -1204,7 +1231,7 @@ html[data-theme=light] .mq-group{color:#475569}
                 icon.classList.add('fa-bars');
             }
         }
-        window.addEventListener('resize', function () { if (window.innerWidth >= 1024) closeMobileMenu(); else positionMobileMenu(); });
+        window.addEventListener('resize', function () { if (window.innerWidth >= 1280) closeMobileMenu(); else positionMobileMenu(); });
         window.addEventListener('scroll', positionMobileMenu, { passive: true });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMobileMenu(); });
 
@@ -1556,7 +1583,7 @@ html[data-theme=light] .mq-group{color:#475569}
   e.preventDefault();const t=translations[document.documentElement.lang]||translations.sl;
   btn.disabled=true;st.className='text-sm text-center text-slate-400';st.textContent=t['form-sending'];
   try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});const j=await r.json();
-   if(!j.success)throw 0;f.reset();st.className='text-sm text-center text-emerald-400';st.textContent=t['form-ok'];
+   if(!r.ok || j.success !== true)throw new Error("Submission failed");f.reset();st.className='text-sm text-center text-emerald-400';st.textContent=t['form-ok'];
    if(window.gtag)gtag('event','generate_lead')}
   catch(x){st.className='text-sm text-center text-red-400';st.textContent=t['form-err']}
   btn.disabled=false})}
@@ -1567,6 +1594,7 @@ html[data-theme=light] .mq-group{color:#475569}
 const clr=()=>{t.forEach(clearTimeout);t=[]};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(e=>e.classList.add('on'));return}
 function run(){clr();els.forEach(e=>e.classList.remove('on'));els.forEach(e=>t.push(setTimeout(()=>e.classList.add('on'),+e.dataset.at)));t.push(setTimeout(run,16000))}
+if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("on"));return}
 new IntersectionObserver(es=>{es[0].isIntersecting?run():clr()},{threshold:.25}).observe(b)})();
 </script>
 </body>
